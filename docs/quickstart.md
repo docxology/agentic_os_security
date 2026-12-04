@@ -39,7 +39,7 @@ Writes `output/data/manuscript_variables.json` (every `{{TOKEN}}` in `manuscript
 ## 5. Tests
 
 ```bash
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 Zero-mock tests covering registry invariants, bib parity, token resolution, figure determinism, and analysis integration. 90% coverage on `src/` is the gate.
