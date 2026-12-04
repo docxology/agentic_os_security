@@ -67,7 +67,7 @@ uv sync --locked
 uv run python scripts/00_preflight.py
 uv run python scripts/10_evaluation_analysis.py      # evaluation matrix + 11 figures + validation
 uv run python scripts/z_generate_manuscript_variables.py
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 Render the PDF from the [template repository](https://github.com/docxology/template) with this project linked under `projects/working/`.
