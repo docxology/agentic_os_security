@@ -31,7 +31,7 @@ want a bounded example of the evidence pipeline.
 | `skills/` | **Concepts as skills** — 9 harness-neutral SKILL.md definitions with a registry and conformance tests |
 | `output/` | Retained generated figures, data, reports, and release render |
 | `data/` | Claim ledger (86 sourced claims) |
-| `tests/` | 156 zero-mock tests, 95.77% coverage on `src/` |
+| `tests/` | Zero-mock tests; the CI gate enforces `pytest --cov=src --cov-fail-under=90` |
 
 ## The evaluation at a glance
 

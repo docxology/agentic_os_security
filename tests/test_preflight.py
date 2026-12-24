@@ -72,3 +72,38 @@ def test_preflight_script_exits_one_for_malformed_checkout(tmp_path, project_roo
     )
     assert result.returncode == 1
     assert "candidate_ids" in result.stdout
+
+
+def test_preflight_malformed_yaml_reports_failed_without_traceback(
+    tmp_project, project_root, capsys
+):
+    preflight = _load_preflight(project_root)
+    (tmp_project / "manuscript" / "config.yaml").write_text(
+        "experiment: [unclosed\n", encoding="utf-8"
+    )
+    assert preflight.check_experiment_config(tmp_project) is False
+    captured = capsys.readouterr()
+    assert "experiment config: FAILED" in captured.out
+    assert "Traceback" not in captured.out
+
+
+def test_preflight_script_exits_one_for_malformed_yaml(tmp_path, project_root):
+    checkout = _malformed_checkout(project_root, tmp_path / "checkout")
+    (checkout / "manuscript" / "config.yaml").write_text(
+        "experiment: [unclosed\n", encoding="utf-8"
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(project_root / "scripts" / "00_preflight.py"),
+            "--project-root",
+            str(checkout),
+        ],
+        cwd=checkout,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 1
+    assert "experiment config: FAILED" in result.stdout
+    assert "Traceback" not in result.stderr

@@ -1,6 +1,6 @@
 # AGENTS.md — src/
 
-Rules for agents editing `src/` in `agentic_os_security` (private deep-review + prospectus project on agentic security & OS security).
+Rules for agents editing `src/` in `agentic_os_security` (published deep-review + prospectus project on agentic security & OS security).
 
 1. **Pure layer.** `src/` is pure Python + matplotlib. **No `infrastructure` imports anywhere in `src/`.** No network, no subprocesses, no shell-outs, no filesystem writes except into `output/` (via `project_paths.py`) or explicit tmp dirs in tests.
 2. **Determinism.** No wall-clock in artifact-writing code — `build_clock.py` (`SOURCE_DATE_EPOCH`-aware) is the only clock. Figures byte-identical across runs given identical inputs (Agg backend, deterministic rcParams from `figures/_common.py`).

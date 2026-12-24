@@ -142,6 +142,7 @@ __all__ = [
     "output_dir",
     "figures_dir",
     "data_dir",
+    "__version__",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.7.0"

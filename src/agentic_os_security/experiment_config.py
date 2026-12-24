@@ -22,6 +22,9 @@ from typing import Any
 
 import yaml
 
+from .registry import CATEGORY_VOCAB
+from .trust_domains import CONTROLS, TRUST_DOMAINS
+
 __all__ = ["ExperimentConfigError", "CONFIG_REL_PATH", "REQUIRED_KEY_SHAPES", "load_experiment_config"]
 
 #: Location of the configuration file relative to the project root.
@@ -86,19 +89,68 @@ def _validate_entry(key: str, value: Any, shape: tuple[str, int | None]) -> None
         raise _fail(key, "entries must be unique")
 
 
+def _validate_known_ids(key: str, values: list, allowed: set[str]) -> None:
+    """Raise when an id is not part of a canonical registry vocabulary."""
+    for value in values:
+        if value not in allowed:
+            raise _fail(key, f"unknown id {value!r}")
+
+
+def _validate_registry_membership(experiment: dict) -> None:
+    """Cross-check configured ids against the canonical registries."""
+    _validate_known_ids(
+        "candidate_categories",
+        experiment["candidate_categories"],
+        set(CATEGORY_VOCAB),
+    )
+    _validate_known_ids(
+        "trust_domain_ids",
+        experiment["trust_domain_ids"],
+        {domain.domain_id for domain in TRUST_DOMAINS},
+    )
+    _validate_known_ids(
+        "control_ids",
+        experiment["control_ids"],
+        {control.control_id for control in CONTROLS},
+    )
+    # WHY: import the pipeline registry lazily so loading config does not pull
+    # matplotlib/figure generators into `agentic_os_security` at package import.
+    from .analysis.pipeline import _FIGURE_REGISTRY
+
+    expected = {
+        (spec["label"], spec["filename"]) for spec in _FIGURE_REGISTRY.values()
+    }
+    configured = set()
+    for entry in experiment["figure_registry"]:
+        label, _, filename = entry.partition(" -> ")
+        configured.add((label, filename))
+    if configured != expected:
+        raise _fail(
+            "figure_registry",
+            "must match the pipeline figure registry; "
+            f"missing={sorted(expected - configured)} "
+            f"unexpected={sorted(configured - expected)}",
+        )
+
+
 def load_experiment_config(project_root: Path) -> dict:
     """Read and validate the ``experiment:`` block for ``project_root``.
 
     Reads ``<project_root>/manuscript/config.yaml``, returns the
     ``experiment:`` mapping, and enforces every pinned key, type, and
-    length from :data:`REQUIRED_KEY_SHAPES`. Raises
-    :class:`ExperimentConfigError` naming the first violation when the
-    file, block, or any required key is missing or invalid.
+    length from :data:`REQUIRED_KEY_SHAPES`, membership in the canonical
+    registries, and the figure label→filename parity with the pipeline
+    figure registry. Raises :class:`ExperimentConfigError` naming the
+    first violation when the file, block, or any required key is missing
+    or invalid.
     """
     config_path = Path(project_root) / CONFIG_REL_PATH
     if not config_path.is_file():
         raise ExperimentConfigError(f"experiment config file not found: {config_path}")
-    loaded = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    try:
+        loaded = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise ExperimentConfigError(f"{config_path}: invalid YAML: {exc}") from exc
     if not isinstance(loaded, dict):
         raise ExperimentConfigError(f"{config_path} must contain a top-level mapping")
     experiment = loaded.get("experiment")
@@ -108,4 +160,5 @@ def load_experiment_config(project_root: Path) -> dict:
         if key not in experiment:
             raise ExperimentConfigError(f"experiment config missing required key {key!r}")
         _validate_entry(key, experiment[key], shape)
+    _validate_registry_membership(experiment)
     return experiment
