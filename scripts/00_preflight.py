@@ -46,7 +46,7 @@ REQUIRED_SUBMODULES: tuple[str, ...] = (
 
 
 def check_python_version() -> bool:
-    ok = sys.version_info >= (3, 10)
+    ok = sys.version_info >= (3, 11)
     status = "ok" if ok else f"unsupported ({sys.version.split()[0]})"
     print(f"[preflight] python {sys.version.split()[0]}: {status}")
     return ok
@@ -95,6 +95,27 @@ def check_package(project_root: Path) -> bool:
     return ok
 
 
+def check_experiment_config(project_root: Path) -> bool:
+    src_path = project_root / "src"
+    if str(src_path) not in sys.path:
+        sys.path.insert(0, str(src_path))
+    try:
+        from agentic_os_security.experiment_config import (
+            ExperimentConfigError,
+            load_experiment_config,
+        )
+    except Exception as exc:  # noqa: BLE001 - report every import failure
+        print(f"[preflight] experiment config: FAILED ({exc})")
+        return False
+    try:
+        load_experiment_config(project_root)
+    except ExperimentConfigError as exc:
+        print(f"[preflight] experiment config: FAILED ({exc})")
+        return False
+    print("[preflight] experiment config: ok")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Preflight checks for agentic_os_security.")
     parser.add_argument(
@@ -112,6 +133,7 @@ def main() -> int:
         check_imports(),
         check_layout(project_root),
         check_package(project_root),
+        check_experiment_config(project_root),
     ]
     if all(results):
         print("[preflight] all checks passed")

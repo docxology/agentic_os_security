@@ -1,6 +1,6 @@
 # AGENTS.md — docs/
 
-Rules for agents editing `docs/` in `agentic_os_security` (a private deep-review + prospectus project on agentic security and operating systems).
+Rules for agents editing `docs/` in `agentic_os_security` (a published deep-review + prospectus project on agentic security and operating systems).
 
 1. **Accuracy over polish.** Every command, filename, and count in these docs must match the tree: scripts are `00_preflight.py`, `10_evaluation_analysis.py`, `z_generate_manuscript_variables.py`; data artifacts are the eleven analysis outputs in `output/data/`; figures are the eleven registered PNGs plus the cover graphical abstract.
 2. **No stale content.** This project is a review + prospectus: it contains no numeric-optimization experiments, live status pages, or staged performance runs. If such template-era references appear, delete them on sight.

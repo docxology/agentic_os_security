@@ -27,7 +27,7 @@ Tokens are implemented in `src/agentic_os_security/manuscript_variables.py::gene
 
 | Token | Value |
 |---|---|
-| `{{CONFIG_VERSION}}` | `0.1.0` |
+| `{{CONFIG_VERSION}}` | `0.7.0` |
 | `{{CONFIG_REVIEW_DATE}}` | `2026-09-10` |
 | `{{CONFIG_FORECAST_HORIZON}}` | `2028–2031` |
 | `{{CONFIG_NUM_CANDIDATES}}` | `24` |
@@ -53,7 +53,7 @@ Artifact/environment tokens:
 
 | Token | Value |
 |---|---|
-| `{{ARTIFACT_FIGURES}}` / `{{ARTIFACT_DATA_FILES}}` / `{{ARTIFACT_TOTAL}}` | from the `output/` inventory (render requires a prior analysis run) |
+| `{{ARTIFACT_FIGURES}}` / `{{ARTIFACT_DATA_FILES}}` / `{{ARTIFACT_TOTAL}}` | from the declared artifact registry: 11 registry figures, 12 data files (the variables file itself is not counted) |
 | `{{GENERATION_TIMESTAMP}}` | from `build_clock.py` (honors `SOURCE_DATE_EPOCH`) |
 | `{{PYTHON_VERSION}}` / `{{NUMPY_VERSION}}` / `{{PLATFORM}}` | runtime environment |
 | `{{CONFIG_HASH}}` | sha256 of `manuscript/config.yaml` |

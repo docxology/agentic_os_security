@@ -1,9 +1,9 @@
 {
-  "ARTIFACT_DATA_FILES": "13",
-  "ARTIFACT_FIGURES": "12",
-  "ARTIFACT_TOTAL": "25",
+  "ARTIFACT_DATA_FILES": "12",
+  "ARTIFACT_FIGURES": "11",
+  "ARTIFACT_TOTAL": "23",
   "CONFIG_FORECAST_HORIZON": "2028\u20132031",
-  "CONFIG_HASH": "d5138ad1815395da23e1a99514037e607684183f08a4045a4a74e10cb6041889",
+  "CONFIG_HASH": "e9c0e417fa4c9afdd540cc48eef182658362e4afe9bf535ffc004c71f73db64b",
   "CONFIG_KEYWORDS": "agentic security, operating systems, compartmentalization, capability mediation, Qubes OS, NixOS, threat modeling, cognitive security, operational security, agent orchestration, offensive AI, reproducible builds",
   "CONFIG_NUM_CANDIDATES": "24",
   "CONFIG_NUM_CONTROLS": "9",

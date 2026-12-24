@@ -1,6 +1,6 @@
 # Manuscript Syntax Reference (agentic_os_security)
 
-Project-specific overlay on the canonical [`docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md) — read that file first; this file documents the **agentic_os_security**-specific figure registry, section labels, and `{{TOKEN}}` table.
+Project-specific overlay on [`docs/syntax_guide.md`](../docs/syntax_guide.md) — read that file first; this file documents the **agentic_os_security**-specific figure registry, section labels, and `{{TOKEN}}` table.
 
 ## Citation Syntax (Pandoc)
 
@@ -246,7 +246,6 @@ Concepts ship as harness-neutral skills outside the numbered sections: `skills/<
 
 ## See Also
 
-- [`../../../docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md) — Repository-wide canonical semantics
 - [`AGENTS.md`](AGENTS.md) — RASP protocol and AI agent constraints
 - [`../docs/rendering_pipeline.md`](../docs/rendering_pipeline.md) — Full rendering flow
 - [`../docs/syntax_guide.md`](../docs/syntax_guide.md) — `{{VARIABLE}}` token reference

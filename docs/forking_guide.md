@@ -1,6 +1,6 @@
 # forking_guide.md
 
-`agentic_os_security` is a **private, standalone** repository. This guide covers making a derived copy that stays honest.
+`agentic_os_security` is a **standalone, published** repository. This guide covers making a derived copy that stays honest.
 
 ## Before you fork
 
