@@ -9,8 +9,11 @@ from __future__ import annotations
 import csv
 import json
 
+import pytest
+
 from agentic_os_security import project_paths
-from agentic_os_security.analysis.pipeline import run_analysis
+from agentic_os_security.analysis import pipeline
+from agentic_os_security.analysis.pipeline import AnalysisValidationError, run_analysis
 from agentic_os_security.orchestration import MEDIATION_POINTS
 from agentic_os_security.threat_model import AGENT_CAPABILITY_CLASSES
 
@@ -437,3 +440,28 @@ def test_rerun_is_idempotent_in_validation_verdicts(tmp_project):
     ).read_bytes()
     assert first == second, "validation verdicts differ between runs"
     assert matrix_first == matrix_second, "evaluation matrix not deterministic"
+
+
+def _tree_bytes(directory):
+    return {path.name: path.read_bytes() for path in sorted(directory.glob("*")) if path.is_file()}
+
+
+def test_validation_failure_leaves_existing_artifacts_untouched(tmp_project, monkeypatch):
+    data_dir = project_paths.data_dir(tmp_project)
+    figures_dir = project_paths.figures_dir(tmp_project)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / "evaluation_matrix.csv").write_text("sentinel matrix\n", encoding="utf-8")
+    (data_dir / "validation_report.json").write_text('{"all_green": true}\n', encoding="utf-8")
+    (figures_dir / "figure_registry.json").write_text("{}", encoding="utf-8")
+
+    data_before = _tree_bytes(data_dir)
+    figures_before = _tree_bytes(figures_dir)
+
+    # A real registry regression: one scenario short must trip ``scenario_count``.
+    monkeypatch.setattr(pipeline, "SCENARIOS", pipeline.SCENARIOS[:-1])
+    with pytest.raises(AnalysisValidationError):
+        run_analysis(tmp_project)
+
+    assert _tree_bytes(data_dir) == data_before, "data artifacts were rewritten on a failed validation"
+    assert _tree_bytes(figures_dir) == figures_before, "figures were rewritten on a failed validation"

@@ -164,3 +164,29 @@ def test_require_analysis_outputs_satisfied_after_matrix_present(tmp_project):
         tmp_project, require_analysis_outputs=True
     )
     assert variables["RESULT_MATRIX_CELLS"] == "216"
+
+
+def test_artifact_tokens_are_stable_across_reruns_and_stray_files(tmp_project):
+    matrix = tmp_project / "output" / "data" / "evaluation_matrix.csv"
+    matrix.parent.mkdir(parents=True, exist_ok=True)
+    matrix.write_text(
+        "candidate_id,candidate_name,property_id,stance\n", encoding="utf-8"
+    )
+    first = manuscript_variables.generate_variables(tmp_project, require_analysis_outputs=True)
+    target = tmp_project / "output" / "data" / "manuscript_variables.json"
+    manuscript_variables.save_variables(first, target)
+    (tmp_project / "output" / "data" / "stray.txt").write_text("not an artifact\n", encoding="utf-8")
+
+    second = manuscript_variables.generate_variables(tmp_project, require_analysis_outputs=True)
+
+    assert first == second
+    assert first["ARTIFACT_DATA_FILES"] == str(
+        len(manuscript_variables._declared_data_files())
+    )
+    assert first["ARTIFACT_FIGURES"] == str(
+        len(manuscript_variables._declared_figure_files())
+    )
+    assert first["ARTIFACT_TOTAL"] == str(
+        len(manuscript_variables._declared_data_files())
+        + len(manuscript_variables._declared_figure_files())
+    )

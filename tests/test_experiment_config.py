@@ -4,6 +4,8 @@ real project config; failure behavior on a mutated config in a tmp project.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from agentic_os_security import experiment_config
@@ -84,3 +86,27 @@ def test_config_consistent_with_registry_constants(project_root):
     assert config["candidate_ids"] == [c.candidate_id for c in registry.CANDIDATES]
     assert config["scenario_ids"] == [s.scenario_id for s in registry.SCENARIOS]
     assert config["matrix_stance_vocab"] == ["strong", "partial", "weak", "n_a"]
+
+
+def test_example_config_loads_through_validator(tmp_path):
+    import shutil
+
+    root = tmp_path / "example"
+    (root / "manuscript").mkdir(parents=True)
+    shutil.copyfile(
+        Path(__file__).resolve().parents[1] / "manuscript" / "config.yaml.example",
+        root / "manuscript" / "config.yaml",
+    )
+    config = experiment_config.load_experiment_config(root)
+    assert len(config["candidate_ids"]) == 24
+
+
+def test_manuscript_config_has_single_metadata_block(project_root):
+    import yaml
+
+    text = (project_root / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    assert text.count("\nmetadata:") == 1
+    loaded = yaml.safe_load(text)
+    metadata = loaded["metadata"]
+    for key in ("license", "language", "documentclass", "fontsize", "geometry"):
+        assert key in metadata

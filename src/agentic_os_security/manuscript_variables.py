@@ -5,8 +5,8 @@ Implements the pinned token plan (``docs/syntax_guide.md``):
 - ``CONFIG_*`` from the identity/constants in :mod:`agentic_os_security.registry`,
   :mod:`agentic_os_security.trust_domains`, and the config identity block;
 - ``RESULT_*`` from the registry and :mod:`agentic_os_security.forecasts`;
-- ``ARTIFACT_*`` from the ``output/figures`` + ``output/data`` inventory (or,
-  in draft mode, from the declared figure registry);
+- ``ARTIFACT_*`` from the declared artifact registry (11 figures, 12 data
+  files) so the counts stay stable across reruns;
 - ``GENERATION_TIMESTAMP`` via :mod:`agentic_os_security.build_clock`
   (honors ``SOURCE_DATE_EPOCH`` — never the wall clock);
 - ``PYTHON_VERSION`` / ``NUMPY_VERSION`` / ``PLATFORM`` / ``CONFIG_HASH``.
@@ -28,7 +28,7 @@ from .build_clock import build_timestamp
 from .evidence import SOURCES
 from .experiment_config import ExperimentConfigError, load_experiment_config
 from .forecasts import counts_by_confidence
-from .project_paths import data_dir, figures_dir
+from .project_paths import data_dir
 from .registry import CANDIDATES, PROPERTIES, SCENARIOS, matrix_rows, stance_counts
 from .trust_domains import CONFIGURATION_INVARIANTS, CONTROLS, TRUST_DOMAINS
 
@@ -105,20 +105,16 @@ def _declared_data_files() -> list[str]:
     ]
 
 
-def _artifact_inventory(project_root: Path) -> tuple[int, int, int]:
-    """Count figures and data files on disk; fall back to declared inventories."""
-    fig_dir = figures_dir(project_root)
-    data_path = data_dir(project_root)
-    figures = sorted(fig_dir.glob("*.png")) if fig_dir.is_dir() else []
-    data_files = sorted(p for p in data_path.glob("*") if p.is_file()) if data_path.is_dir() else []
-    if not figures:
-        figures_count = len(_declared_figure_files())
-    else:
-        figures_count = len(figures)
-    if not data_files:
-        data_count = len(_declared_data_files())
-    else:
-        data_count = len(data_files)
+def _artifact_inventory() -> tuple[int, int, int]:
+    """Count the declared artifact registries, never the live directory.
+
+    Globbing ``output/data`` would count ``manuscript_variables.json`` itself
+    (plus any stray file), so the token would change on a rerun.  The counts
+    come from the declared file lists instead so they are identical on a clean
+    checkout and a hydrated one.
+    """
+    figures_count = len(_declared_figure_files())
+    data_count = len(_declared_data_files())
     return figures_count, data_count, figures_count + data_count
 
 
@@ -148,7 +144,7 @@ def generate_variables(project_root: Path | str, require_analysis_outputs: bool 
     rows = matrix_rows()
     tallies = stance_counts()
     forecast_counts = counts_by_confidence()
-    figures_count, data_count, total_artifacts = _artifact_inventory(root)
+    figures_count, data_count, total_artifacts = _artifact_inventory()
 
     variables: dict[str, str] = {
         # CONFIG_* — identity block and pinned constants.

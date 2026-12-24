@@ -1,6 +1,6 @@
 # agent_instructions.md — operating constraints for future agents
 
-You are working in `agentic_os_security`, a standalone, **private** research project producing the manuscript *"Agentic Security and Operating Systems"* — a deep review and prospectus of OpSec, cognitive security, and agentic cyber security. These are the constraints that have bitten agents before; they are enforced by review and tests.
+You are working in `agentic_os_security`, a standalone, **published (public)** research project producing the manuscript *"Agentic Security and Operating Systems"* — a deep review and prospectus of OpSec, cognitive security, and agentic cyber security. These are the constraints that have bitten agents before; they are enforced by review and tests.
 
 ## Non-negotiables
 
@@ -9,7 +9,7 @@ You are working in `agentic_os_security`, a standalone, **private** research pro
 3. **Constants are single-sourced.** The 9 properties, 24 candidates, 8 scenarios, 7 trust domains, 9 controls, 9 invariants, 216 matrix cells, 155 source keys, and 11 registered figures (+ 1 cover) live in `src/agentic_os_security/` registry modules. Never restate them as literals in a new place; import or reference.
 4. **Citation + cross-ref protocol.** Manuscript prose cites only keys in `manuscript/references.bib` (155 source-derived + 13 scholarly) and cross-references only defined `{#sec:}/{#fig:}/{#tbl:}` labels. No raw `\cite{`, no literal "Figure 3".
 5. **No mermaid in the manuscript.** The render pipeline has no diagram prerequisites; keep it that way. Mermaid is allowed in `docs/` and root docs only.
-6. **Private posture.** No publishing, DOI, Zenodo, PyPI/HF/IPFS, or repo-visibility actions without an explicit owner ask.
+6. **Publication posture.** The v0.7.0 release is published (Zenodo DOI `10.5281/zenodo.22754352`); no new deposits, uploads, announcements, or repo-visibility actions without an explicit owner ask.
 7. **Claim hygiene.** No penetration-testing claims, no vendor numbers presented as independent measurements, no numeric security scores. Every numeric claim in prose traces to `data/claim_ledger.yaml`, a registry constant, or a computed output artifact.
 
 ## Workflow rules

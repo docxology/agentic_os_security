@@ -4,7 +4,7 @@ Symptom-first guide. Run `uv run python scripts/00_preflight.py` first — it ca
 
 ## Preflight fails: missing dependency or wrong Python
 
-- `uv sync` from the project root (standalone repo; Python ≥ 3.10).
+- `uv sync` from the project root (standalone repo; Python ≥ 3.11).
 - Do **not** try to resolve this project inside a template uv workspace; it is deliberately standalone.
 
 ## `10_evaluation_analysis.py` fails: `ExperimentConfigError`

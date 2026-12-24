@@ -90,7 +90,9 @@ def main() -> int:
                 "unavailable on sys.path; skipping injection",
                 file=sys.stderr,
             )
-            return 0
+            # Template mode is not optional: a silent exit 0 would look like a
+            # successful hydration while output/manuscript/ stays stale.
+            return 1
         resolved = write_resolved_manuscript_tree(project_root, variables)
         print(f"[variables] injected manuscript tree at {resolved}")
     else:

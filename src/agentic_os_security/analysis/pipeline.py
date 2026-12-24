@@ -658,6 +658,11 @@ def run_analysis(project_root: Path | str) -> dict[str, Any]:
     root = Path(project_root)
     data_path = data_dir(root) / "evaluation_matrix.csv"
 
+    # Validate every registry invariant before touching the output tree: a
+    # failing check must never leave freshly written artifacts beside a stale
+    # validation report.
+    report = _run_checks(data_path)
+
     matrix_rows_written = _write_matrix_csv(data_path)
     scenario_rows_written = _write_scenario_csv(data_dir(root) / "scenario_recommendations.csv")
     stack_rows_written = _write_defensive_stack_csv(data_dir(root) / "defensive_stack.csv")
@@ -672,7 +677,6 @@ def run_analysis(project_root: Path | str) -> dict[str, Any]:
     linkage_rows_written = _write_capability_mediation_map(
         data_dir(root) / "capability_mediation_map.csv"
     )
-    report = _run_checks(data_path)
     report_path = data_dir(root) / "validation_report.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -699,7 +703,6 @@ def run_analysis(project_root: Path | str) -> dict[str, Any]:
         "figures": figures,
         "figure_registry_entries": registry_entries,
         "figure_files_on_disk": [p.name for p in figure_files],
-        "candidate_basis_rows": basis_rows_written,
         "data_artifacts": [
             "evaluation_matrix.csv",
             "scenario_recommendations.csv",

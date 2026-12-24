@@ -1,11 +1,11 @@
 # Reference copy of `config.yaml` for new forks of this project.
-# Keep in sync with `config.yaml`; the private-posture fields (empty DOI,
+# Keep in sync with `config.yaml`; the fork-default fields (empty DOI,
 # disabled bookends/steganography) are the intended defaults for forks.
 
 paper:
   title: "Agentic Security and Operating Systems"
   subtitle: "A Deep Review and Prospectus of OpSec, Cognitive Security, and Agentic Cyber Security in the Emerging Present and Future"
-  version: "0.1.0"
+  version: "0.7.0"
   date: "2026-09-10"
 
 authors:
@@ -35,10 +35,23 @@ publication:
 keywords:
   - "agentic security"
   - "operating systems"
+  - "compartmentalization"
+  - "capability mediation"
+  - "Qubes OS"
+  - "NixOS"
+  - "threat modeling"
+  - "cognitive security"
+  - "operational security"
+  - "agent orchestration"
+  - "offensive AI"
+  - "reproducible builds"
 
 metadata:
   license: "MIT"
   language: "en"
+  documentclass: "extarticle"
+  fontsize: "9pt"
+  geometry: "margin=0.15in"
 
 steganography:
   enabled: false
@@ -65,12 +78,87 @@ testing:
 experiment:
   review_date: "2026-09-10"
   forecast_horizon: [2028, 2031]
-  property_ids: [containment, authority, trusted_computing_base, application_confinement, integrity, persistence_recovery, update_operations, supply_chain_trust, human_usability]
+  property_ids:
+    - containment
+    - authority
+    - trusted_computing_base
+    - application_confinement
+    - integrity
+    - persistence_recovery
+    - update_operations
+    - supply_chain_trust
+    - human_usability
   matrix_stance_vocab: [strong, partial, weak, n_a]
-  candidate_ids: [qubes_os, nixos]
-  candidate_categories: [compartmentalized, reproducible]
-  scenario_ids: [high_risk_workstation]
-  trust_domain_ids: [administration]
-  control_ids: [scoped_credentials]
+  candidate_ids:
+    - qubes_os
+    - nixos
+    - secureblue
+    - fedora_atomic
+    - fedora_workstation
+    - debian_stable
+    - ubuntu_lts
+    - kicksecure
+    - opensuse_aeon
+    - opensuse_microos
+    - alpine_linux
+    - talos_linux
+    - bottlerocket
+    - fedora_coreos
+    - rhel
+    - ubuntu_core
+    - whonix
+    - tails
+    - openbsd
+    - sel4
+    - genode_sculpt
+    - grapheneos
+    - kali_linux
+    - parrot_security
+  candidate_categories:
+    - compartmentalized
+    - reproducible
+    - desktop
+    - server
+    - anonymity
+    - high_assurance
+    - mobile
+    - offensive_toolkit
+  scenario_ids:
+    - high_risk_workstation
+    - conventional_hardened_desktop
+    - auditable_operator
+    - autonomous_agent_hosting
+    - kubernetes_fleet
+    - enterprise_server
+    - anonymity_traces
+    - high_assurance_research
+  trust_domain_ids:
+    - administration
+    - personal_identity
+    - credential_service
+    - agent_execution
+    - browsing_intake
+    - release_deployment
+    - recovery
+  control_ids:
+    - scoped_credentials
+    - egress_boundary
+    - external_approvals
+    - operation_mediation
+    - minimal_shared_state
+    - environment_refresh
+    - tool_bridge_constrain
+    - independent_audit
+    - rehearsed_recovery
   figure_registry:
+    - fig:incidents -> incident_lessons.png
     - fig:evidence_timeline -> evidence_timeline.png
+    - fig:property_matrix -> property_matrix.png
+    - fig:defensive_stack -> defensive_stack.png
+    - fig:trust_domains -> trust_domains.png
+    - fig:authority_ladder -> authority_ladder.png
+    - fig:update_windows -> update_windows.png
+    - fig:os_stack -> os_stack.png
+    - fig:orchestration_boundaries -> orchestration_boundaries.png
+    - fig:agent_surface -> agent_surface.png
+    - fig:forecast_horizon -> forecast_horizon.png
