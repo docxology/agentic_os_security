@@ -110,3 +110,74 @@ def test_manuscript_config_has_single_metadata_block(project_root):
     metadata = loaded["metadata"]
     for key in ("license", "language", "documentclass", "fontsize", "geometry"):
         assert key in metadata
+
+
+def _set_experiment_value(tmp_project, key, value):
+    import yaml
+
+    config_path = tmp_project / "manuscript" / "config.yaml"
+    loaded = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    loaded["experiment"][key] = value
+    config_path.write_text(yaml.safe_dump(loaded, sort_keys=False), encoding="utf-8")
+
+
+def test_unknown_trust_domain_id_raises_experiment_config_error(tmp_project):
+    _set_experiment_value(
+        tmp_project,
+        "trust_domain_ids",
+        [f"fake_domain_{index}" for index in range(7)],
+    )
+    with pytest.raises(experiment_config.ExperimentConfigError, match="trust_domain_ids"):
+        experiment_config.load_experiment_config(tmp_project)
+
+
+def test_unknown_control_id_raises_experiment_config_error(tmp_project):
+    _set_experiment_value(
+        tmp_project,
+        "control_ids",
+        [f"fake_control_{index}" for index in range(9)],
+    )
+    with pytest.raises(experiment_config.ExperimentConfigError, match="control_ids"):
+        experiment_config.load_experiment_config(tmp_project)
+
+
+def test_unknown_candidate_category_raises_experiment_config_error(tmp_project):
+    _set_experiment_value(
+        tmp_project,
+        "candidate_categories",
+        [f"fake_cat_{index}" for index in range(8)],
+    )
+    with pytest.raises(experiment_config.ExperimentConfigError, match="candidate_categories"):
+        experiment_config.load_experiment_config(tmp_project)
+
+
+def test_unknown_figure_entry_raises_experiment_config_error(tmp_project):
+    _set_experiment_value(
+        tmp_project,
+        "figure_registry",
+        [f"fig:fake{index} -> fake{index}.png" for index in range(11)],
+    )
+    with pytest.raises(experiment_config.ExperimentConfigError, match="figure_registry"):
+        experiment_config.load_experiment_config(tmp_project)
+
+
+def test_malformed_yaml_raises_experiment_config_error(tmp_project):
+    config_path = tmp_project / "manuscript" / "config.yaml"
+    config_path.write_text("experiment: [unclosed\n", encoding="utf-8")
+    with pytest.raises(experiment_config.ExperimentConfigError, match="invalid YAML"):
+        experiment_config.load_experiment_config(tmp_project)
+
+
+def test_example_config_categories_and_registries_are_canonical(tmp_path):
+    import shutil
+
+    root = tmp_path / "example"
+    (root / "manuscript").mkdir(parents=True)
+    shutil.copyfile(
+        Path(__file__).resolve().parents[1] / "manuscript" / "config.yaml.example",
+        root / "manuscript" / "config.yaml",
+    )
+    config = experiment_config.load_experiment_config(root)
+    assert len(config["trust_domain_ids"]) == 7
+    assert len(config["control_ids"]) == 9
+    assert len(config["figure_registry"]) == 11

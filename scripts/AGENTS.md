@@ -1,6 +1,6 @@
 # AGENTS.md — scripts/
 
-`scripts/` contains **thin orchestrators** for `agentic_os_security` (private deep-review + prospectus project on agentic security & OS security). No business logic lives here.
+`scripts/` contains **thin orchestrators** for `agentic_os_security` (published deep-review + prospectus project on agentic security & OS security). No business logic lives here.
 
 ## Rules
 
