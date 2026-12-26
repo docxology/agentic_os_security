@@ -84,3 +84,7 @@ checkout. The maintained note's
 selecting `docs/` explicitly in a sparse worktree. The root edition's `config.yaml`
 is the source of its own identity, including DOI `10.5281/zenodo.22754352` as
 recorded there; this maintained note makes no such claim.
+
+## Public-repository standard
+
+Manuscript sources are validated with `scripts/render_manuscript.py --root . --validate-only`, and the ordered `files` list in `config.yaml` is the standard entry point. The local registry verification guide remains at `docs/verification/README.md`.

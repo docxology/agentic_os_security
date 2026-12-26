@@ -1,6 +1,7 @@
 paper:
   title: "Static Assurance for the Agentic OS Security Design Registry"
   subtitle: "A finite documentation and consistency check"
+  version: "0.7.0"
 authors:
   - name: "Agentic OS Security project"
 publication:
@@ -15,3 +16,10 @@ render:
     slides: false
     docx: false
     epub: false
+
+files:
+  - 00_abstract.md
+  - 01_design.md
+  - 02_verification.md
+  - 03_scope.md
+  - 99_references.md
