@@ -367,3 +367,12 @@ def test_all_tokens_are_from_token_plan(section_text):
         used.update(token_re.findall(text))
     unknown = used - TOKEN_PLAN
     assert not unknown, f"tokens outside the plan: {sorted(unknown)}"
+
+
+def test_documentation_index_lists_the_assurance_note_sections(project_root):
+    docs = project_root / "docs"
+    index = (docs / "documentation-index.md").read_text(encoding="utf-8")
+    listed = re.findall(r"\]\(manuscript/(\d[^/)]*\.md)\)", index)
+    expected = sorted(path.name for path in (docs / "manuscript").glob("[0-9]*.md"))
+    assert expected
+    assert listed == expected

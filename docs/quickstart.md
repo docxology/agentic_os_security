@@ -36,6 +36,13 @@ uv run python scripts/z_generate_manuscript_variables.py
 
 Writes `output/data/manuscript_variables.json` (every `{{TOKEN}}` in `manuscript/*.md`). Requires step 3. When run inside the template environment (a template repo parent is detected) it also injects the resolved manuscript tree for rendering; standalone, it skips injection.
 
+In a disposable checkout, run this step in the template environment after
+generating the figures. Hydration keeps the image links in
+`output/manuscript/` relative to its sibling `output/figures/` directory.
+For the retained release, browse the [source sections](../manuscript/) to
+follow the original figure links. Refresh generated copies and their
+provenance together through the render pipeline.
+
 ## 5. Tests
 
 ```bash

@@ -6,6 +6,11 @@ All notable changes to `compliance-agentic_os_security` are documented here. The
 
 ## [Unreleased]
 
+### Fixed
+
+- Rebase figure links in hydrated review sections, remove absent assurance
+  note sections from the documentation index and clarify local coverage checks.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

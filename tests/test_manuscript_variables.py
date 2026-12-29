@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 
 import pytest
 
@@ -190,3 +191,49 @@ def test_artifact_tokens_are_stable_across_reruns_and_stray_files(tmp_project):
         len(manuscript_variables._declared_data_files())
         + len(manuscript_variables._declared_figure_files())
     )
+
+
+def test_resolved_figures_point_to_the_same_assets(project_root, tmp_project):
+    resolved = tmp_project / "output/manuscript"
+    resolved.mkdir()
+    image = re.compile(r"^!\[.*?\]\(([^)]+)\)", re.MULTILINE)
+    sources = {}
+    for source in (project_root / "manuscript").glob("[0-9]*.md"):
+        text = source.read_text(encoding="utf-8")
+        if image.search(text):
+            sources[source.name] = text
+            (resolved / source.name).write_text(text, encoding="utf-8")
+    assert sources
+
+    manuscript_variables._rebase_resolved_figures(tmp_project)
+    for name, original in sources.items():
+        section = resolved / name
+        text = section.read_text(encoding="utf-8")
+        assert text == original.replace("](../output/figures/", "](../figures/")
+        for target in image.findall(text):
+            asset = (project_root / "output/manuscript" / target).resolve(strict=True)
+            assert asset.parent == project_root / "output/figures"
+
+
+def test_resolved_figure_rebasing_preserves_other_text_and_is_idempotent(tmp_project):
+    directory = tmp_project / "output/manuscript"
+    with pytest.raises(manuscript_variables.ManuscriptVariablesError, match="local resolved"):
+        manuscript_variables._rebase_resolved_figures(tmp_project)
+    directory.mkdir()
+    section = directory / "01_intro.md"
+    other = "[ordinary](../output/figures/data.csv)\n![external](https://example.org/x.png)\n"
+    section.write_text(other + "![plot](../output/figures/plot.png){#fig:plot}\n")
+    manuscript_variables._rebase_resolved_figures(tmp_project)
+    manuscript_variables._rebase_resolved_figures(tmp_project)
+    assert section.read_text() == other + "![plot](../figures/plot.png){#fig:plot}\n"
+
+
+def test_hydration_never_modifies_a_linked_source(tmp_project):
+    directory = tmp_project / "output/manuscript"
+    directory.mkdir()
+    source = tmp_project / "manuscript/01_intro.md"
+    source.write_text("![plot](../output/figures/plot.png)\n")
+    (directory / source.name).symlink_to(source)
+    with pytest.raises(manuscript_variables.ManuscriptVariablesError, match="linked section"):
+        manuscript_variables._rebase_resolved_figures(tmp_project)
+    assert source.read_text() == "![plot](../output/figures/plot.png)\n"

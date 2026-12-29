@@ -22,6 +22,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from agentic_os_security.manuscript_variables import (  # noqa: E402
     ManuscriptVariablesError,
+    _rebase_resolved_figures,
     generate_variables,
     save_variables,
 )
@@ -93,7 +94,12 @@ def main() -> int:
             # Template mode is not optional: a silent exit 0 would look like a
             # successful hydration while output/manuscript/ stays stale.
             return 1
-        resolved = write_resolved_manuscript_tree(project_root, variables)
+        try:
+            resolved = write_resolved_manuscript_tree(project_root, variables)
+            _rebase_resolved_figures(project_root)
+        except (OSError, ManuscriptVariablesError) as exc:
+            print(f"[variables] FAILED: {exc}", file=sys.stderr)
+            return 1
         print(f"[variables] injected manuscript tree at {resolved}")
     else:
         print("[variables] standalone mode: injection skipped (no template repo detected)")
