@@ -1,6 +1,8 @@
 # Verification — Agentic Security and Operating Systems
 
-Run these checks from a clean checkout (`v0.7.0`):
+Run the checks below locally in a clean checkout. A workflow definition alone
+does not establish that the repository runs it on pushes or pull requests.
+Use a successful run for the revision under review as evidence of remote CI.
 
 ```bash
 uv sync --locked --extra dev
@@ -14,7 +16,7 @@ python scripts/check_compliance.py --root .
 | Surface | Verified by |
 | --- | --- |
 | Repository tests | `uv run --no-sync pytest --cov=src --cov-fail-under=90 -q` |
-| CI workflows | `.github/workflows/ci.yml` |
+| CI workflow definition | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) |
 | Manuscript sources | `python scripts/render_manuscript.py --root . --validate-only` (and render/check when applicable) |
 | API docs freshness | `python scripts/build_api_docs.py --check` |
 | Version consistency | `python scripts/check_versioning.py --root .` |

@@ -34,12 +34,8 @@ Deep review and prospectus of OpSec, cognitive security, and agentic cyber secur
 | [`forking_guide.md`](forking_guide.md) | repository documentation |
 | [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
 | [`manuscript/01_design.md`](manuscript/01_design.md) | repository documentation |
-| [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
-| [`manuscript/02_methods.md`](manuscript/02_methods.md) | repository documentation |
 | [`manuscript/02_verification.md`](manuscript/02_verification.md) | repository documentation |
-| [`manuscript/03_results.md`](manuscript/03_results.md) | repository documentation |
 | [`manuscript/03_scope.md`](manuscript/03_scope.md) | repository documentation |
-| [`manuscript/04_discussion.md`](manuscript/04_discussion.md) | repository documentation |
 | [`manuscript/99_references.md`](manuscript/99_references.md) | repository documentation |
 | [`manuscript/AGENTS.md`](manuscript/AGENTS.md) | repository documentation |
 | [`manuscript/MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md) | repository documentation |

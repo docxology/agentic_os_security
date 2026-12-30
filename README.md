@@ -31,7 +31,7 @@ want a bounded example of the evidence pipeline.
 | `skills/` | **Concepts as skills** — 9 harness-neutral SKILL.md definitions with a registry and conformance tests |
 | `output/` | Retained generated figures, data, reports, and release render |
 | `data/` | Claim ledger (86 sourced claims) |
-| `tests/` | Zero-mock tests; the CI gate enforces `pytest --cov=src --cov-fail-under=90` |
+| `tests/` | Zero-mock tests with a local coverage gate of `pytest --cov=src --cov-fail-under=90` |
 
 ## The evaluation at a glance
 
@@ -108,7 +108,7 @@ This repository follows the docxology public-repository standard
 - **Guides:** [`docs/guides/getting-started.md`](docs/guides/getting-started.md) · [`docs/guides/testing.md`](docs/guides/testing.md) · [`docs/guides/manuscript-rendering.md`](docs/guides/manuscript-rendering.md) · [`docs/guides/versioning-and-releases.md`](docs/guides/versioning-and-releases.md)
 - **Manuscript:** [`docs/manuscript/README.md`](docs/manuscript/README.md)
 - **API reference:** [`docs/api/README.md`](docs/api/README.md)
-- **Tests:** `uv run --no-sync pytest --cov=src --cov-fail-under=90 -q` (see [`tests/`](tests/) and CI under [`.github/workflows/`](.github/workflows/))
+- **Tests:** `uv run --no-sync pytest --cov=src --cov-fail-under=90 -q` (see [`tests/`](tests/) and the workflow definition under [`.github/workflows/`](.github/workflows/))
 - **License:** see [`LICENSE`](LICENSE)
 - **Citation:** see [`CITATION.cff`](CITATION.cff) and [`CHANGELOG.md`](CHANGELOG.md)
 

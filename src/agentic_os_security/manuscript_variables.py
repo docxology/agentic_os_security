@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import re
 from pathlib import Path
 
 import yaml
@@ -28,7 +29,7 @@ from .build_clock import build_timestamp
 from .evidence import SOURCES
 from .experiment_config import ExperimentConfigError, load_experiment_config
 from .forecasts import counts_by_confidence
-from .project_paths import data_dir
+from .project_paths import data_dir, output_dir
 from .registry import CANDIDATES, PROPERTIES, SCENARIOS, matrix_rows, stance_counts
 from .trust_domains import CONFIGURATION_INVARIANTS, CONTROLS, TRUST_DOMAINS
 
@@ -203,3 +204,19 @@ def save_variables(variables: dict[str, str], path: Path | str) -> Path:
         encoding="utf-8",
     )
     return out
+
+
+def _rebase_resolved_figures(project_root: Path) -> None:
+    """Adjust image destinations only in the freshly hydrated review sections."""
+    directory = output_dir(project_root.resolve()) / "manuscript"
+    if directory.resolve() != directory or not directory.is_dir():
+        raise ManuscriptVariablesError(f"Expected a local resolved manuscript at {directory}")
+    # WHY: The source manuscript and its resolved copy sit at different depths.
+    image = re.compile(r"^(!\[[^\]\n]*\]\()\.\./output/figures/", re.MULTILINE)
+    for section in sorted(directory.glob("[0-9]*.md")):
+        if section.is_symlink() or section.stat().st_nlink != 1:
+            raise ManuscriptVariablesError(f"Refusing to update a linked section: {section}")
+        text = section.read_text(encoding="utf-8")
+        rebased = image.sub(r"\g<1>../figures/", text)
+        if rebased != text:
+            section.write_text(rebased, encoding="utf-8")
