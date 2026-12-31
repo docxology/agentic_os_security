@@ -8,7 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "agentic-os-security"
-version = "0.7.0"
+version = "2026.12.31"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },

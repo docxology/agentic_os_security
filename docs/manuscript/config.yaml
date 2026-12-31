@@ -1,10 +1,13 @@
+manuscript_dir: docs/manuscript
 paper:
   title: "Static Assurance for the Agentic OS Security Design Registry"
   subtitle: "A finite documentation and consistency check"
-  version: "0.7.0"
+  version: "2026.12.31"
 authors:
   - name: "Agentic OS Security project"
 publication:
+  release_status: "unreleased"
+  intended_version: "2026.12.31"
   repository_url: "https://github.com/docxology/agentic_os_security"
   repository_label: "Source repository"
 metadata:

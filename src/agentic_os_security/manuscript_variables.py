@@ -1,4 +1,4 @@
-"""Manuscript token generation: ``{{TOKEN}}`` substitution map.
+"""Map names in double braces to values for the archived review.
 
 Implements the pinned token plan (``docs/syntax_guide.md``):
 
@@ -120,7 +120,7 @@ def _artifact_inventory() -> tuple[int, int, int]:
 
 
 def generate_variables(project_root: Path | str, require_analysis_outputs: bool = True) -> dict[str, str]:
-    """Build the flat ``TOKEN -> value`` map for ``{{TOKEN}}`` injection.
+    """Return the archived review’s substitution values keyed by token name.
 
     With ``require_analysis_outputs=True`` (the pipeline default), a missing
     ``output/data/evaluation_matrix.csv`` raises

@@ -12,6 +12,13 @@ You are working in `agentic_os_security`, a standalone, **published (public)** r
 6. **Publication posture.** The v0.7.0 release is published (Zenodo DOI `10.5281/zenodo.22754352`); no new deposits, uploads, announcements, or repo-visibility actions without an explicit owner ask.
 7. **Claim hygiene.** No penetration-testing claims, no vendor numbers presented as independent measurements, no numeric security scores. Every numeric claim in prose traces to `data/claim_ledger.yaml`, a registry constant, or a computed output artifact.
 
+## Development and publication
+
+Keep the Python package and maintained note on the same calendar version.
+Use the [edition guide](guides/versioning-and-releases.md) to check the
+published citation before changing metadata. The review’s DOI belongs to the
+original deposit.
+
 ## Workflow rules
 
 - For the maintained note, follow the [sparse build guide](verification/README.md).

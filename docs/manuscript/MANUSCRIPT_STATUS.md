@@ -3,7 +3,7 @@
 - **Project:** agentic_os_security
 - **Manuscript title:** Static Assurance for the Agentic OS Security Design Registry
 - **Repo type:** Research review / prospectus repository with a maintained defensive assurance note and an archived v0.7.0 edition
-- **Paper version:** `0.7.0`, declared in [config.yaml](config.yaml)
+- **Paper version:** `2026.12.31` (unreleased), declared in [config.yaml](config.yaml)
 - **Revision:** Record `git rev-parse HEAD` from the sparse worktree with each build.
 - **Canonical source:** `docs/manuscript/`
 - **Archived edition:** root `manuscript/` (v0.7.0, retained unchanged)
@@ -11,9 +11,9 @@
 ## Repo type and version
 
 `agentic_os_security` combines a Python evaluation layer with a maintained
-defensive design assurance note. The note and the archived root manuscript
-both declare paper version `0.7.0`. Only the archived review has a configured
-DOI. Check the provenance input paths to identify which text was built.
+defensive design assurance note. The note follows the development version.
+The published review retains version `0.7.0` and its DOI. Check the
+provenance input paths to identify which text was built.
 
 ## Scope
 
@@ -56,8 +56,8 @@ evaluation, penetration test, or publication receipt.
 
 ## Publication decision
 
-From `docs/manuscript/config.yaml`, the maintained note declares only
-`publication.repository_url` and `publication.repository_label`; it declares no
+From `docs/manuscript/config.yaml`, the maintained note records its intended
+version, unreleased status and repository link. It declares no
 DOI, venue, volume, pages, or publication year. The separate archived edition's
 `manuscript/config.yaml` records its own DOI `10.5281/zenodo.22754352` and
 version `0.7.0`. This file repeats configured values only and invents no venue,
