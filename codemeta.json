@@ -14,8 +14,7 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/agentic_os_security",
-  "identifier": "10.5281/zenodo.22754352",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-31",
   "keywords": [
     "agentic security",
     "operating systems",
@@ -30,5 +29,6 @@
   ],
   "license": "https://spdx.org/licenses/MIT",
   "name": "Agentic Security and Operating Systems",
-  "version": "0.7.0"
+  "version": "2026.12.31",
+  "citation": "https://doi.org/10.5281/zenodo.22754352"
 }

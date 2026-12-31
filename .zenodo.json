@@ -6,7 +6,7 @@
       "orcid": "0000-0001-6232-9096"
     }
   ],
-  "description": "Deep review and prospectus on agentic security and operating systems in the emerging present and future of OpSec, Cognitive Security, and Agentic Cyber Security (2026).",
+  "description": "Software for the design registry and its documentation checks. The maintained assurance note describes the scope and limits of the checks.",
   "keywords": [
     "agentic security",
     "operating systems",
@@ -20,10 +20,18 @@
     "offensive AI"
   ],
   "license": "MIT",
-  "related_identifiers": [{"identifier": "https://github.com/docxology/agentic_os_security", "relation": "isSupplementTo"}],
-  "doi": "10.5281/zenodo.22754352",
-  "title": "Agentic Security and Operating Systems",
-  "upload_type": "publication",
-  "publication_type": "report",
-  "version": "0.7.0"
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/docxology/agentic_os_security",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.5281/zenodo.22754352",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "title": "Agentic OS Security design registry software",
+  "upload_type": "software",
+  "version": "2026.12.31"
 }

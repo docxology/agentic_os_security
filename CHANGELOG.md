@@ -1,10 +1,18 @@
 # Changelog
 
-All notable changes to `compliance-agentic_os_security` are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and calendar versions for new development.
 
 ## [Unreleased]
+
+## [2026.12.31] (planned)
+
+### Changed
+
+- Give the maintained assurance note and Python package a calendar version.
+  Keep the [published review](docs/releases/v0.7.0.md) at its deposited version.
+- Derive the API index version from package metadata and clarify how the
+  archived review substitutes token values.
 
 ### Fixed
 

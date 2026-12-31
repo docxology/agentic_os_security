@@ -54,6 +54,13 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 
 The v0.7.0 release is published: Zenodo DOI `10.5281/zenodo.22754352`, code at `github.com/docxology/agentic_os_security`; `manuscript/config.yaml` `publication:` records the current record. Do not create new deposits, uploads, or announcements (no new Zenodo versions/records, PyPI/HF/IPFS artifacts, or repo-visibility changes) without the owner's explicit ask.
 
+## Repository safety
+
+Keep secrets out of tracked files and build logs. Preserve existing tags and
+published metadata. Never force-push over another contributor’s work. The
+package and maintained note share a development version. The archived
+review keeps its original release identity.
+
 ## Decision memory
 
 Surprising local choices get a `WHY:` comment at the decision site (one or two lines: the constraint that forced the choice). If a choice affects other agents, also note it in `docs/agent_instructions.md`.

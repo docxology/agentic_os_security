@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import argparse
 import ast
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "docs" / "api" / "index.md"
 TITLE = "Static Assurance for the Agentic OS Security Design Registry"
 ROOTS = ["src/agentic_os_security"]
-VERSION = "0.7.0"
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
 def _summary(node: ast.AST | None) -> str:
