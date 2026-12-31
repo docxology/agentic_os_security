@@ -14,6 +14,11 @@ You are working in `agentic_os_security`, a standalone, **published (public)** r
 
 ## Workflow rules
 
+- For the maintained note, follow the [sparse build guide](verification/README.md).
+  The pinned validator also reads the historical file table. Derive both PDF
+  records from Git before rendering so temporary outputs cannot replace the
+  evidence. Use the commit epoch for TeX as well as the project clock.
+
 - **Workflow:** edit `src/` → regenerate analysis (`uv run python scripts/10_evaluation_analysis.py`) → regenerate variables (`uv run python scripts/z_generate_manuscript_variables.py`) → run tests (`uv run pytest tests/ --cov=src --cov-fail-under=90`).
 - `output/` includes tracked release artifacts. Regenerate in a disposable checkout to preserve the released snapshot.
 - `{{TOKEN}}` markers in `manuscript/*.md` come only from the token plan (`docs/syntax_guide.md`); the unresolved-token check lives in `test_manuscript_variables.py`.
