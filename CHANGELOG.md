@@ -8,6 +8,8 @@ All notable changes to `compliance-agentic_os_security` are documented here. The
 
 ### Fixed
 
+- Verify historical PDF metadata during the sparse assurance build and
+  set the TeX cover date from the checked revision.
 - Rebase figure links in hydrated review sections, remove absent assurance
   note sections from the documentation index and clarify local coverage checks.
 

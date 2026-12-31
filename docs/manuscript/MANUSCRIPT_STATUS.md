@@ -3,18 +3,17 @@
 - **Project:** agentic_os_security
 - **Manuscript title:** Static Assurance for the Agentic OS Security Design Registry
 - **Repo type:** Research review / prospectus repository with a maintained defensive assurance note and an archived v0.7.0 edition
-- **Version:** 2026.12.12 (documentation standard; repo/edition versions below)
-- **Revision:** `6b265d90164948e13e142b5a0501d1f02a7c7c95` (`git rev-parse HEAD`)
+- **Paper version:** `0.7.0`, declared in [config.yaml](config.yaml)
+- **Revision:** Record `git rev-parse HEAD` from the sparse worktree with each build.
 - **Canonical source:** `docs/manuscript/`
 - **Archived edition:** root `manuscript/` (v0.7.0, retained unchanged)
 
 ## Repo type and version
 
 `agentic_os_security` combines a Python evaluation layer with a maintained
-defensive design assurance note. The note's `docs/manuscript/config.yaml` does
-not declare a paper version, edition, DOI, or venue. The archived root
-`manuscript/config.yaml` declares version `0.7.0` and is the source of that
-edition's identity.
+defensive design assurance note. The note and the archived root manuscript
+both declare paper version `0.7.0`. Only the archived review has a configured
+DOI. Check the provenance input paths to identify which text was built.
 
 ## Scope
 
@@ -33,12 +32,15 @@ edition, the repository's full publication record, or a new release.
 
 - Local registry replay and scoped tests:
   [`../verification/README.md`](../verification/README.md).
-- Registry source: `src/agentic_os_security/trust_domains.py`.
+- The registry source is `src/agentic_os_security/trust_domains.py`.
+- The [local file inventory](../verification/archive_inventory.py) checks the two
+  README records against the committed PDF and manifest. It cannot verify the
+  external deposit or its ZIP.
 - Render and validation: pinned Template revision
   `87704feae0a4490ef7dad9c931d268e8c30273c2`, stages 03 and 04.
 - Archived edition provenance and artifact hashes:
   [`README.md`](README.md#published-pdf-and-historical-receipt) and
-  [`../../CITATION.cff`](../../CITATION.cff).
+  [`CITATION.cff`](../../CITATION.cff).
 
 The local check verifies design records and consistency; it is not a security
 evaluation, penetration test, or publication receipt.

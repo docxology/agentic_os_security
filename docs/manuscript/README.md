@@ -25,28 +25,15 @@ the pinned PDF and HTML build.
 
 ## Render
 
-The note renders through the pinned shared Template, not through project-local
-LaTeX. Start from a clean checkout in a directory that the Template can
-register, with its Python environment plus Pandoc, pandoc-crossref, XeLaTeX, and
-BibTeX on `PATH`. Use the pinned Template source at revision
-`87704feae0a4490ef7dad9c931d268e8c30273c2`.
+Use the [sparse verification guide](../verification/README.md) to prepare
+the registry inventory and the separate historical file inventory. Keep the
+same shell for the date settings, scoped tests and both stages of the
+[pinned Template](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
+build. A full checkout would select the archived review first.
 
-```bash
-export PROJECT_ROOT="$(pwd -P)"
-export TEMPLATE_ROOT=/path/to/template
-git -C "$TEMPLATE_ROOT" rev-parse HEAD   # must match the pin above
-mkdir -p "$TEMPLATE_ROOT/projects/working"
-ln -s "$PROJECT_ROOT" "$TEMPLATE_ROOT/projects/working/agentic_os_security"
-cd "$TEMPLATE_ROOT"
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/agentic_os_security
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/agentic_os_security
-```
-
-The combined PDF appears at `output/pdf/agentic_os_security_combined.pdf`,
-the combined HTML at `output/web/index.html`, and the validation/provenance
-reports at `output/reports/`. The full sparse-worktree recipe, including the
-registry replay and scoped tests, is in
-[`../verification/README.md`](../verification/README.md).
+Inspect the combined PDF under `output/pdf/`, the HTML at
+`output/web/index.html` and the validation and provenance reports under
+`output/reports/` in the disposable checkout.
 
 ## Published PDF and historical receipt
 
